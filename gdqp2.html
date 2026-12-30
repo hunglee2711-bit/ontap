@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Đề kiểm tra GDQP&amp;AN 10 — Mã đề 106 (40 câu)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Public+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: light;
+  --background: #ffffff;
+  --surface-container-low: #f3f2f1;
+  --surface-container: #e8e7e5;
+  --surface-container-high: #dbdad9;
+  --on-surface: #0b0c0c;
+  --on-surface-variant: #505a5f;
+  --outline: #0b0c0c;
+  --outline-variant: #b1b4b6;
+  --primary: #162e51;
+  --on-primary: #ffffff;
+  --primary-container: #d2e2f1;
+  --on-primary-container: #0c2d4a;
+  --tertiary: #1a569e;
+  --error: #d4351c;
+  --on-error: #ffffff;
+  --positive: #00703c;
+  --positive-container: #e6f4ec;
+  --on-positive-container: #004d29;
+  --error-container: #fdecea;
+  --on-error-container: #941f0d;
+  --warning: #b55a00;
+  --warning-container: #fef3e6;
+  --on-warning-container: #6b3400;
+  --focus-yellow: #ffdd00;
+  --focus-ring: 3px solid var(--focus-yellow);
+  --focus-bar: inset 0 0 0 2px var(--on-surface);
+  --font-headline: 'Noto Sans', 'Public Sans', sans-serif;
+  --font-body: 'Noto Sans', 'Public Sans', sans-serif;
+  --font-label: 'Noto Sans', 'Public Sans', sans-serif;
+  --top-index-rule: 6px solid var(--primary);
+  --inset-rule: 5px solid var(--tertiary);
+  --button-ground: 0 2px 0 #091526;
+  --button-ground-secondary: 0 2px 0 #858686;
+  --display-size: clamp(1.65rem, 1.35rem + 1.1vw, 2.15rem);
+  --headline-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.45rem);
+  --subhead-size: clamp(1.03rem, 0.98rem + 0.2vw, 1.15rem);
+  --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+  --label-size: 0.75rem;
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; margin: 0; padding: 0; }
+body {
+  background: var(--background);
+  color: var(--on-surface);
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+button, input { font-family: inherit; }
+
+.page-grid {
+  display: grid;
+  gap: var(--space-lg);
+  padding: var(--space-lg);
+  max-width: 1080px;
+  margin: 0 auto;
+}
+.page-grid * { min-width: 0; }
+
+.index-header {
+  border-top: var(--top-index-rule);
+  border-bottom: 1px solid var(--on-surface);
+  padding: var(--space-sm) 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-sm);
+  font-weight: 700;
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.hero-block { padding-top: var(--space-md); display: grid; gap: var(--space-sm); }
+.hero-block h1 {
+  margin: 0;
+  font-size: var(--display-size);
+  font-weight: 800;
+  line-height: 1.15;
+}
+.hero-lede {
+  margin: 0;
+  max-width: 68ch;
+  color: var(--on-surface-variant);
+  font-size: var(--subhead-size);
+}
+
+.kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-md);
+}
+.inset-panel {
+  border-left: var(--inset-rule);
+  background: var(--surface-container-low);
+  padding: var(--space-md) var(--space-lg);
+  display: grid;
+  gap: var(--space-xs);
+}
+.inset-label {
+  font-size: var(--label-size);
+  font-weight: 700;
+  color: var(--on-surface-variant);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.inset-value {
+  font-size: var(--headline-size);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.inset-desc { font-size: var(--body-size); }
+
+.progress-track {
+  width: 100%;
+  height: 8px;
+  background: var(--surface-container);
+  overflow: hidden;
+  margin-top: var(--space-sm);
+}
+.progress-fill {
+  height: 100%;
+  background: var(--tertiary);
+  width: 0%;
+  transition: width var(--dur-short) var(--ease-out);
+}
+
+.control-section {
+  border-top: 1px solid var(--outline-variant);
+  border-bottom: 1px solid var(--outline-variant);
+  padding: var(--space-md) 0;
+  display: grid;
+  gap: var(--space-md);
+}
+.control-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: var(--space-md);
+}
+.control-group { display: grid; gap: var(--space-xs); }
+.control-label {
+  font-size: var(--label-size);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.filter-tabs, .tool-actions { display: flex; flex-wrap: wrap; gap: var(--space-sm); align-items: flex-end; }
+.jump-form { display: flex; align-items: flex-end; gap: var(--space-sm); }
+.jump-input {
+  width: 78px;
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-sm);
+  border: 2px solid var(--outline);
+  background: var(--background);
+  color: var(--on-surface);
+  font-size: var(--body-size);
+  font-weight: 700;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  min-height: 44px;
+  font-weight: 600;
+  font-size: var(--body-size);
+  background: var(--primary);
+  color: var(--on-primary);
+  border: 0;
+  padding: var(--space-sm) var(--space-md);
+  box-shadow: var(--button-ground);
+  cursor: pointer;
+}
+.button:hover:not(:disabled) { background: var(--on-primary-container); }
+.button:active:not(:disabled) { transform: translateY(2px); box-shadow: none; }
+.button:disabled { background: var(--surface-container); color: var(--on-surface-variant); box-shadow: none; cursor: not-allowed; }
+.button--secondary { background: var(--surface-container-low); color: var(--on-surface); box-shadow: var(--button-ground-secondary); }
+.button--secondary:hover:not(:disabled) { background: var(--surface-container); }
+.button--filter {
+  background: var(--background);
+  color: var(--on-surface);
+  border: 2px solid var(--outline-variant);
+  box-shadow: none;
+  padding: var(--space-xs) var(--space-md);
+}
+.button--filter[aria-pressed="true"] {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  border-color: var(--primary);
+  font-weight: 700;
+}
+.button--danger-armed { background: var(--error); color: var(--on-error); box-shadow: none; }
+.button:focus-visible, .option-btn:focus-visible, .map-tile:focus-visible, .bookmark-btn:focus-visible, .jump-input:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 0;
+  box-shadow: var(--focus-bar);
+}
+
+.slide-card {
+  border: 2px solid var(--on-surface);
+  background: var(--background);
+  padding: var(--space-lg);
+  display: grid;
+  gap: var(--space-lg);
+}
+.slide-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-sm);
+  padding-bottom: var(--space-md);
+  border-bottom: 1px solid var(--outline-variant);
+}
+.slide-identity, .slide-header-right { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm); }
+.step-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 38px;
+  height: 34px;
+  padding: 0 var(--space-sm);
+  background: var(--primary);
+  color: var(--on-primary);
+  font-weight: 800;
+}
+.status-tag {
+  padding: var(--space-xs) var(--space-sm);
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  font-size: var(--label-size);
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.slide-counter { font-size: var(--label-size); font-weight: 700; color: var(--on-surface-variant); }
+.bookmark-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-sm);
+  border: 2px solid var(--outline-variant);
+  background: var(--background);
+  color: var(--on-surface);
+  font-size: var(--label-size);
+  font-weight: 700;
+  cursor: pointer;
+}
+.bookmark-btn[aria-pressed="true"] {
+  background: var(--warning-container);
+  color: var(--on-warning-container);
+  border-color: var(--warning);
+}
+
+.question-prompt { margin: 0; font-size: var(--headline-size); font-weight: 700; line-height: 1.4; }
+.options-list { display: grid; gap: var(--space-sm); list-style: none; margin: 0; padding: 0; }
+.option-btn {
+  width: 100%;
+  min-height: 54px;
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-sm) var(--space-md);
+  border: 2px solid var(--outline-variant);
+  background: var(--background);
+  color: var(--on-surface);
+  font-size: var(--body-size);
+  text-align: left;
+  cursor: pointer;
+}
+.option-btn:hover:not(:disabled) { border-color: var(--outline); background: var(--surface-container-low); }
+.option-btn:disabled { cursor: default; }
+.option-letter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  background: var(--surface-container-low);
+  border: 1px solid var(--outline-variant);
+  font-weight: 800;
+}
+.option-badge { font-size: var(--label-size); font-weight: 700; text-transform: uppercase; white-space: nowrap; }
+.option-btn--correct { border-color: var(--positive); border-left-width: 6px; background: var(--positive-container); }
+.option-btn--correct .option-letter { background: var(--positive); border-color: var(--positive); color: #fff; }
+.option-btn--correct .option-badge { color: var(--on-positive-container); }
+.option-btn--wrong { border-color: var(--error); border-left-width: 6px; background: var(--error-container); }
+.option-btn--wrong .option-letter { background: var(--error); border-color: var(--error); color: #fff; }
+.option-btn--wrong .option-badge { color: var(--on-error-container); }
+.option-btn--muted { opacity: 0.65; }
+
+.feedback-callout {
+  border-left: 5px solid var(--tertiary);
+  background: var(--surface-container-low);
+  padding: var(--space-md) var(--space-lg);
+  display: grid;
+  gap: var(--space-sm);
+}
+.feedback-callout--correct { border-left-color: var(--positive); background: var(--positive-container); }
+.feedback-callout--wrong { border-left-color: var(--error); background: var(--error-container); }
+.feedback-title { margin: 0; font-size: var(--subhead-size); font-weight: 800; }
+.feedback-callout--correct .feedback-title { color: var(--on-positive-container); }
+.feedback-callout--wrong .feedback-title { color: var(--on-error-container); }
+.feedback-answer-line { margin: 0; font-weight: 600; }
+
+.slide-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-md);
+  padding-top: var(--space-md);
+  border-top: 1px solid var(--outline-variant);
+}
+.slide-nav-buttons { display: flex; flex-wrap: wrap; gap: var(--space-sm); }
+.keyboard-hint { font-size: var(--label-size); color: var(--on-surface-variant); }
+
+.empty-state {
+  border-left: var(--inset-rule);
+  background: var(--surface-container-low);
+  padding: var(--space-lg);
+  display: grid;
+  gap: var(--space-md);
+  justify-items: start;
+}
+
+.section-heading-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-sm);
+  border-bottom: 2px solid var(--on-surface);
+  padding-bottom: var(--space-xs);
+  margin-bottom: var(--space-md);
+}
+.section-heading-row h2 { margin: 0; font-size: var(--headline-size); font-weight: 800; }
+.legend-row { display: flex; flex-wrap: wrap; gap: var(--space-md); font-size: var(--label-size); color: var(--on-surface-variant); font-weight: 600; }
+.legend-item { display: inline-flex; align-items: center; gap: var(--space-xs); }
+.legend-swatch { width: 14px; height: 14px; border: 2px solid var(--outline-variant); background: var(--background); }
+.legend-swatch--current { border-color: var(--primary); background: var(--primary); }
+.legend-swatch--correct { border-color: var(--positive); background: var(--positive-container); }
+.legend-swatch--wrong { border-color: var(--error); background: var(--error-container); }
+
+.slide-map-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(46px, 1fr)); gap: var(--space-xs); }
+.map-tile {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--outline-variant);
+  background: var(--background);
+  color: var(--on-surface);
+  font-weight: 700;
+  cursor: pointer;
+  position: relative;
+}
+.map-tile--correct { border-color: var(--positive); background: var(--positive-container); color: var(--on-positive-container); }
+.map-tile--wrong { border-color: var(--error); background: var(--error-container); color: var(--on-error-container); }
+.map-tile--current { border-color: var(--primary); background: var(--primary); color: #fff; }
+.map-tile--bookmarked::after { content: ""; position: absolute; top: 2px; right: 2px; width: 6px; height: 6px; background: var(--warning); }
+
+.inline-notice { font-size: var(--label-size); font-weight: 700; color: var(--error); min-height: 1.2em; }
+.source-footer { border-top: 1px solid var(--outline-variant); padding-top: var(--space-md); color: var(--on-surface-variant); font-size: var(--label-size); }
+
+@media (max-width: 640px) {
+  .page-grid { padding: var(--space-sm); }
+  .kpi-strip { grid-template-columns: 1fr; }
+  .slide-footer { flex-direction: column; align-items: stretch; }
+  .slide-nav-buttons { display: grid; grid-template-columns: 1fr 1fr; }
+}
+</style>
+</head>
+<body>
+<main class="page-grid">
+  <header>
+    <div class="index-header">
+      <span>GDQP&amp;AN Khối 10 · Học kì 1</span>
+      <span>Mã đề 106 · 40 câu trắc nghiệm</span>
+    </div>
+    <div class="hero-block">
+      <h1>Luyện tập trắc nghiệm GDQP&amp;AN 10 — Mã đề 106</h1>
+      <p class="hero-lede">Đã đối chiếu và cập nhật đáp án từ đề cương 80 câu. Chọn A, B, C hoặc D để kiểm tra kết quả ngay.</p>
+    </div>
+  </header>
+
+  <section aria-label="Tiến độ làm bài">
+    <div class="kpi-strip">
+      <div class="inset-panel">
+        <span class="inset-label">Tiến độ</span>
+        <span class="inset-value" id="kpi-answered">0 / 40</span>
+        <span class="inset-desc" id="kpi-answered-desc">Chưa hoàn thành câu nào</span>
+      </div>
+      <div class="inset-panel">
+        <span class="inset-label">Chính xác</span>
+        <span class="inset-value" id="kpi-correct">0 / 0</span>
+        <span class="inset-desc" id="kpi-accuracy-desc">Tỉ lệ đúng: 0%</span>
+      </div>
+      <div class="inset-panel">
+        <span class="inset-label">Bộ câu hỏi</span>
+        <span class="inset-value" id="kpi-filter-label">Tất cả</span>
+        <span class="inset-desc" id="kpi-filter-desc">40 câu Mã đề 106</span>
+      </div>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+  </section>
+
+  <section class="control-section" aria-label="Bộ lọc và điều khiển">
+    <div class="control-row">
+      <div class="control-group">
+        <span class="control-label">Lọc câu hỏi</span>
+        <div class="filter-tabs">
+          <button type="button" class="button button--filter" id="filter-all" aria-pressed="true" onclick="setFilter('all')">Tất cả (40)</button>
+          <button type="button" class="button button--filter" id="filter-wrong" aria-pressed="false" onclick="setFilter('wrong')">Câu làm sai (0)</button>
+          <button type="button" class="button button--filter" id="filter-bookmarked" aria-pressed="false" onclick="setFilter('bookmarked')">Đánh dấu (0)</button>
+        </div>
+      </div>
+      <div class="tool-actions">
+        <div class="jump-form">
+          <div class="control-group">
+            <label class="control-label" for="jump-input">Đến câu</label>
+            <input type="number" id="jump-input" class="jump-input" min="1" max="40" value="1">
+          </div>
+          <button type="button" class="button button--secondary" onclick="jumpToQuestionNumber()">Mở</button>
+        </div>
+        <button type="button" class="button button--secondary" id="btn-shuffle" aria-pressed="false" onclick="toggleShuffle()">Trộn câu hỏi</button>
+        <button type="button" class="button button--secondary" id="btn-reset" onclick="handleResetClick(this)">Làm lại</button>
+      </div>
+    </div>
+    <div class="inline-notice" id="control-notice" role="status" aria-live="polite"></div>
+  </section>
+
+  <section id="slide-stage"></section>
+
+  <section aria-label="Bảng điều hướng nhanh">
+    <div class="section-heading-row">
+      <h2>Bảng điều hướng nhanh</h2>
+      <div class="legend-row">
+        <span class="legend-item"><span class="legend-swatch legend-swatch--current"></span> Đang xem</span>
+        <span class="legend-item"><span class="legend-swatch legend-swatch--correct"></span> Đúng</span>
+        <span class="legend-item"><span class="legend-swatch legend-swatch--wrong"></span> Sai</span>
+        <span class="legend-item"><span class="legend-swatch"></span> Chưa làm</span>
+      </div>
+    </div>
+    <div class="slide-map-grid" id="slide-map-grid"></div>
+  </section>
+
+  <footer class="source-footer">
+    Nguồn: Đề GDQP&amp;AN 10 Mã đề 106 (đã đối chiếu câu 4, 5 và 19 theo đề cương Khối 10 Học kì 1). Tiến độ được lưu tự động trên trình duyệt bằng localStorage.
+  </footer>
+</main>
+
+<script>
+const LETTERS = ['A', 'B', 'C', 'D'];
+const QUESTIONS = [
+  { id: 1, prompt: `Nội dung nào sau đây không thuộc nhiệm vụ cụ thể của công dân trong việc đấu tranh bảo vệ an ninh quốc gia và bảo đảm trật tự, an toàn xã hội?`, options: [`Tố cáo hành vi xâm phạm an ninh quốc gia, xâm phạm lợi ích của Nhà nước, quyền và lợi ích hợp pháp của tổ chức, cá nhân.`, `Giúp đỡ, tạo điều kiện cho cơ quan và người có trách nhiệm tiến hành các biện pháp phòng ngừa, phát hiện, ngăn chặn, đấu tranh với hoạt động vi phạm.`, `Phát hiện, cung cấp kịp thời thông tin, tài liệu liên quan đến hoạt động xâm phạm an ninh quốc gia và trật tự, an toàn xã hội cho cơ quan chuyên trách.`, `Tự ý bắt giữ, giam cầm và xét xử người nghi ngờ có hành vi vi phạm pháp luật tại nơi cư trú.`], correct: 3 },
+  { id: 2, prompt: `Khái niệm "Bảo đảm trật tự, an toàn xã hội" là`, options: [`Hoạt động phát hiện, ngăn chặn, đấu tranh phòng chống các loại tội phạm và các hành vi vi phạm pháp luật về trật tự, an toàn xã hội.`, `Hoạt động phòng ngừa, phát hiện, ngăn chặn, đấu tranh chống tội phạm và các hành vi vi phạm pháp luật về trật tự, an toàn xã hội.`, `Hoạt động phòng chống, phát hiện, ngăn chặn, đấu tranh phòng chống các loại tội phạm và các hành vi vi phạm pháp luật về trật tự, an toàn xã hội, bảo vệ cuộc sống ấm no, hạnh phúc cho người dân.`, `Bảo đảm trật tự xã hội, an toàn địa phương.`], correct: 1 },
+  { id: 3, prompt: `Nội dung các văn bản quy phạm pháp luật về trật tự an toàn giao thông điều chỉnh các hoạt động giao thông trên những loại hình giao thông nào?`, options: [`Đường bộ, đường sắt, đường thuỷ và đường phòng không.`, `Đường bộ, đường sắt, đường hàng không và đường cao tốc.`, `Đường bộ, đường sắt, đường thuỷ và đường hàng không.`, `Đường bộ, đường sắt, đường thuỷ nội địa, đường biển, đường hàng không.`], correct: 3 },
+  { id: 4, prompt: `Lực lượng nào giữ vai trò nòng cốt bảo vệ sự bất khả xâm phạm độc lập, chủ quyền, thống nhất toàn vẹn lãnh thổ của Tổ quốc; phối hợp với các lực lượng tham gia bảo vệ an ninh quốc gia và bảo đảm trật tự, an toàn xã hội?`, options: [`Quân đội nhân dân.`, `Lực lượng an ninh cơ sở.`, `Công an nhân dân.`, `Cảnh sát cơ động.`], correct: 0 },
+  { id: 5, prompt: `Điều bao nhiêu của Hiến pháp nước Cộng hoà xã hội chủ nghĩa Việt Nam quy định: "Công dân có nghĩa vụ tuân theo Hiến pháp và pháp luật; tham gia bảo vệ an ninh quốc gia, trật tự an toàn xã hội và chấp hành những quy tắc sinh hoạt công cộng"?`, options: [`Điều 47.`, `Điều 44.`, `Điều 46.`, `Điều 45.`], correct: 2 },
+  { id: 6, prompt: `Trường Phổ thông dân tộc bán trú Tiểu học và THCS Marie Curie – Mèo Vạc do ai xây tặng học sinh Mèo Vạc`, options: [`Đỗ Thị Kim Liên (thường gọi là Shark Liên hoặc Madam Liên) là nữ doanh nhân Việt Nam xây tặng.`, `Do nhà giáo Nguyễn Xuân Khang người sáng lập và Chủ tịch Hội đồng Trường Marie Curie Hà Nội xây tặng.`, `Cộng đồng kiều bào trong và ngoài nước xây tặng.`, `Do tỷ phú Phạm Nhật Vượng - Chủ tịch Tập đoàn VinGroup xây tặng.`], correct: 1 },
+  { id: 7, prompt: `Cụ Huỳnh Thúc Kháng đã từng giữ chức vụ, vai trò gì với nước Việt Nam Dân chủ Cộng hoà năm 1946?`, options: [`Bộ trưởng Bộ quốc phòng, và Bộ trưởng Bộ nội vụ.`, `Bộ trưởng Bộ Ngoại giao, Chủ tịch nước.`, `Bộ trưởng Bộ Nội vụ và Quyền Chủ tịch nước.`, `Bộ trưởng Bộ Nội vụ và Chủ tịch nước.`], correct: 2 },
+  { id: 8, prompt: `Hoạt động phòng ngừa, phát hiện, đấu tranh, ngăn chặn làm thất bại các hoạt động xâm phạm an ninh quốc gia được gọi là gì?`, options: [`Bảo vệ an ninh quốc gia.`, `Bảo đảm trật tự, an toàn xã hội.`, `Xây dựng nền quốc phòng toàn dân.`, `Giữ gìn an ninh trật tự cơ sở.`], correct: 0 },
+  { id: 9, prompt: `Nhóm biển báo có dạng hình tròn, nền màu xanh lam, trên có hình vẽ màu trắng đặc trưng cho hiệu lệnh nhằm báo cho người sử dụng đường phải thi hành là nhóm biển báo nào?`, options: [`Nhóm biển báo phụ.`, `Nhóm biển báo nguy hiểm.`, `Nhóm biển báo cấm.`, `Nhóm biển báo hiệu lệnh.`], correct: 3 },
+  { id: 10, prompt: `Pháp luật về trật tự an toàn giao thông là hệ thống các văn bản quy phạm pháp luật do cơ quan nào ban hành?`, options: [`Quốc hội.`, `Bộ Công an.`, `Nhà nước.`, `Chính phủ.`], correct: 2 },
+  { id: 11, prompt: `Khi tham gia giao thông đường thuỷ nội địa, mọi người phải tuyệt đối tuân theo sự hướng dẫn của ai?`, options: [`Tiếp viên trưởng.`, `Hành khách đi cùng chuyến.`, `Cảnh sát đường thuỷ.`, `Thuyền viên, người lái phương tiện.`], correct: 3 },
+  { id: 12, prompt: `Học sinh đủ bao nhiêu tuổi trở lên được phép điều khiển xe gắn máy có dung tích xi-lanh dưới 50 cm³?`, options: [`Đủ 14 tuổi trở lên.`, `Đủ 18 tuổi trở lên.`, `Đủ 16 tuổi trở lên.`, `Đủ 15 tuổi trở lên.`], correct: 2 },
+  { id: 13, prompt: `Những thông tin nào sau đây thuộc nhóm "bí mật cá nhân" được nêu trong Bài 6?`, options: [`Sở thích cá nhân, trường học, lớp học.`, `Địa chỉ liên hệ, địa chỉ thư điện tử, số điện thoại.`, `Họ tên, ngày sinh, nghề nghiệp, chức danh.`, `Hồ sơ y tế, hồ sơ nộp thuế, số thẻ bảo hiểm xã hội, số thẻ tín dụng.`], correct: 3 },
+  { id: 14, prompt: `Khi tham gia giao thông đường hàng không, mọi người khi đi máy bay phải tuyệt đối tuân thủ theo hướng dẫn của ai?`, options: [`Cơ trưởng chuyến bay.`, `Nhân viên an ninh sân bay.`, `Nữ tiếp viên hàng không.`, `Tiếp viên hàng không.`], correct: 3 },
+  { id: 15, prompt: `Khi phát hiện thông tin có nội dung gây nguy hại cho trẻ em, xâm phạm đến trẻ em, quyền trẻ em trên hệ thống thông tin của mình, doanh nghiệp cung cấp dịch vụ trên mạng phải kịp thời thông báo, phối hợp với lực lượng nào để xử lí?`, options: [`Lực lượng chuyên trách bảo vệ an ninh mạng thuộc Bộ Công an.`, `Bộ Giáo dục và Đào tạo.`, `Hội Bảo vệ quyền trẻ em Việt Nam.`, `Bộ Thông tin và Truyền thông.`], correct: 0 },
+  { id: 16, prompt: `Phương hướng xây dựng Quân đội nhân dân Việt Nam trong giai đoạn cách mạng mới là`, options: [`Cách mạng, chính quy, tinh nhuệ, hiện đại.`, `Cách mạng, chính quy, tinh nhuệ.`, `Cách mạng, chính quy, tinh nhuệ, từng bước hiện đại, đánh bại mọi kẻ thù.`, `Cách mạng, chính quy, tinh nhuệ, từng bước hiện đại.`], correct: 3 },
+  { id: 17, prompt: `Sự ổn định, phát triển bền vững của chế độ xã hội chủ nghĩa và Nhà nước Cộng hoà xã hội chủ nghĩa Việt Nam, sự bất khả xâm phạm độc lập, chủ quyền, thống nhất, toàn vẹn lãnh thổ của Tổ quốc được gọi là gì?`, options: [`An ninh quốc gia.`, `An toàn thông tin quốc gia.`, `Trật tự, an toàn xã hội.`, `Quốc phòng toàn dân.`], correct: 0 },
+  { id: 18, prompt: `Hành vi trái pháp luật, có lỗi của người có năng lực thực hiện hành vi và hành vi đó được quy định bởi pháp luật về trật tự an toàn giao thông được gọi là gì?`, options: [`Vi phạm quy tắc sinh hoạt công cộng.`, `Tội phạm giao thông.`, `Vi phạm pháp luật về trật tự an toàn giao thông.`, `Vi phạm kỉ luật giao thông.`], correct: 2 },
+  { id: 19, prompt: `Luật An ninh mạng số 116/2025/QH15 ngày 10/12/2025 bao gồm bao nhiêu chương và bao nhiêu điều?`, options: [`7 chương, 43 điều.`, `8 chương, 45 điều.`, `7 chương, 51 điều.`, `8 chương, 46 điều.`], correct: 1 },
+  { id: 20, prompt: `Ngày hội toàn dân bảo vệ an ninh Tổ quốc là`, options: [`22/12 hàng năm.`, `27/7 hàng năm.`, `19/8 hàng năm.`, `24/12 hàng năm.`], correct: 2 },
+  { id: 21, prompt: `Nhóm biển báo có dạng hình tam giác đều, viền đỏ, nền màu vàng, trên có hình vẽ màu đen mô tả sự việc báo hiệu nhằm báo cho người sử dụng đường biết trước tính chất của sự nguy hiểm trên đường là nhóm biển báo nào?`, options: [`Nhóm biển báo nguy hiểm.`, `Nhóm biển báo hiệu lệnh.`, `Nhóm biển báo cấm.`, `Nhóm biển báo chỉ dẫn.`], correct: 0 },
+  { id: 22, prompt: `Để xác định một hành vi có phải là vi phạm pháp luật về trật tự an toàn giao thông hay không, cần xem xét bao nhiêu dấu hiệu cơ bản?`, options: [`5 dấu hiệu.`, `3 dấu hiệu.`, `4 dấu hiệu.`, `2 dấu hiệu.`], correct: 2 },
+  { id: 23, prompt: `Môi trường trong đó thông tin được cung cấp, truyền đưa, thu thập, xử lí, lưu trữ và trao đổi thông qua mạng viễn thông, mạng Internet, mạng máy tính, hệ thống thông tin, hệ thống xử lí và điều khiển thông tin cơ sở dữ liệu được gọi là gì?`, options: [`Mạng xã hội.`, `Mạng.`, `Không gian vũ trụ.`, `Hệ thống dữ liệu quốc gia.`], correct: 1 },
+  { id: 24, prompt: `Khi đi bộ trên đường không có hè phố, lề đường thì người đi bộ phải đi như thế nào để đúng quy định pháp luật?`, options: [`Đi thành hàng ngang sát mép đường.`, `Đi sát mép đường bên phải theo chiều đi của mình.`, `Đi sát mép đường bên trái theo chiều đi của mình.`, `Đi ở giữa lòng đường để các phương tiện dễ quan sát.`], correct: 1 },
+  { id: 25, prompt: `Chức năng chính của Quân đội là gì`, options: [`Chức năng truy bắt tội phạm, chức năng chiến đấu bảo vệ tính mạng và tài sản nhân dân.`, `Chức năng giúp dân, chức năng chiến đấu bảo vệ tổ quốc, chức năng lao động sản xuất.`, `Chức năng chiến đấu, chức năng công tác, chức năng lao động sản xuất.`, `Chức năng công tác, chức năng chiến đấu.`], correct: 2 },
+  { id: 26, prompt: `Theo Hình 6.3 (SGK trang 34), có bao nhiêu cách để bảo mật thông tin cá nhân trên mạng được giới thiệu?`, options: [`9 cách.`, `6 cách.`, `7 cách.`, `8 cách.`], correct: 3 },
+  { id: 27, prompt: `Bảo vệ an ninh quốc gia và bảo đảm trật tự, an toàn xã hội là trách nhiệm của ai?`, options: [`Các cơ quan chuyên trách bảo vệ pháp luật.`, `Cán bộ, công chức, viên chức nhà nước.`, `Toàn Đảng, toàn quân và toàn dân ta.`, `Riêng lực lượng Công an nhân dân và Quân đội nhân dân.`], correct: 2 },
+  { id: 28, prompt: `Ngày hội quốc phòng toàn dân là`, options: [`19/8 hàng năm.`, `24/12 hàng năm.`, `27/7 hàng năm.`, `22/12 hàng năm.`], correct: 3 },
+  { id: 29, prompt: `Nhân vật nữ dân quân nổi tiếng trong bức ảnh lịch sử "O du kích nhỏ" của nhiếp ảnh gia Phan Thoan có tên thật là`, options: [`Nguyễn Thị Định.`, `Nguyễn Thị Kim Lai.`, `Võ Thị Sáu.`, `Vũ Thị Tuyển.`], correct: 1 },
+  { id: 30, prompt: `Tại nơi đường bộ giao nhau với đường sắt không có đèn tín hiệu, rào chắn và chuông báo hiệu, nếu thấy có phương tiện đường sắt đang đi tới thì người tham gia giao thông đường bộ phải dừng lại và giữ khoảng cách tối thiểu bao nhiêu mét tính từ ray gần nhất?`, options: [`3 m.`, `10 m.`, `5 m.`, `7 m.`], correct: 2 },
+  { id: 31, prompt: `Theo khuyến cáo để đặt mật khẩu mạnh bảo vệ tài khoản cá nhân trên mạng, mật khẩu nên có ít nhất bao nhiêu kí tự?`, options: [`Ít nhất 10 kí tự.`, `Ít nhất 12 kí tự.`, `Ít nhất 8 kí tự.`, `Ít nhất 6 kí tự.`], correct: 1 },
+  { id: 32, prompt: `Phân biệt khái niệm "Thông tin cá nhân" và "Bí mật cá nhân" theo nội dung Bài 6, nhóm dữ liệu nào dưới đây thuộc phạm vi "Bí mật cá nhân" cần mức độ bảo vệ đặc biệt nghiêm ngặt?`, options: [`Họ và tên, ngày tháng năm sinh, chức danh công tác, địa chỉ thư điện tử.`, `Hồ sơ y tế, hồ sơ nộp thuế, số thẻ bảo hiểm xã hội, số thẻ tín dụng.`, `Số điện thoại liên hệ, nghề nghiệp, quê quán, tên trường đang theo học.`, `Hình ảnh tham gia hoạt động ngoại khoá của lớp đăng trên bản tin nhà trường.`], correct: 1 },
+  { id: 33, prompt: `Hứa Minh Đạt, Quách Ngọc Tuyên, Hiếu Hiền cùng một số nghệ sĩ và cá nhân khác (tổng cộng 8 bị can) bị bắt vì tội danh gì?`, options: [`Đưa hoặc sử dụng trái phép thông tin mạng máy tính, mạng viễn thông.`, `Vi phạm bản quyền sở hữu trí tuệ.`, `Sản xuất phim ca nhạc "Bạn và bè" có lối sống ăn chơi trác táng, bạo lực, đại ca giang hồ.`, `Cổ xúy bạo lực, lối sống giang hồ.`], correct: 0 },
+  { id: 34, prompt: `Trong tình hình hiện nay, các thế lực thù địch, phản động tiếp tục thực hiện chiến lược nào nhằm tìm mọi cách xoá bỏ vai trò lãnh đạo của Đảng và chế độ xã hội chủ nghĩa ở nước ta?`, options: [`"Diễn biến hoà bình".`, `Chiến tranh đơn phương.`, `Bao vây, cấm vận kinh tế.`, `Chiến tranh cục bộ.`], correct: 0 },
+  { id: 35, prompt: `Một người điều khiển xe ô tô có nồng độ cồn trong máu vượt mức quy định gây tai nạn giao thông làm hư hỏng tài sản của người khác. Khi phân tích các dấu hiệu cấu thành vi phạm pháp luật về trật tự an toàn giao thông trong trường hợp này, yếu tố "có lỗi" được xác định dựa trên cơ sở nào?`, options: [`Người lái xe nhận thức được hành vi uống rượu bia khi lái xe là nguy hiểm và bị pháp luật cấm nhưng vẫn cố ý hoặc vô ý để mặc hậu quả xảy ra.`, `Chỉ xác định là có lỗi nếu người lái xe không có giấy phép lái xe phù hợp.`, `Dựa trên mức độ thiệt hại tài sản thực tế của nạn nhân sau vụ tai nạn.`, `Dựa trên việc người lái xe có mua bảo hiểm trách nhiệm dân sự bắt buộc hay không.`], correct: 0 },
+  { id: 36, prompt: `Tại nơi đường bộ giao nhau với đường sắt có đèn tín hiệu, rào chắn và chuông báo hiệu, người tham gia giao thông đường bộ chỉ được phép đi qua khi nào?`, options: [`Khi tiếng chuông báo hiệu ngừng mặc dù đèn đỏ vẫn còn sáng.`, `Khi đèn tín hiệu màu đỏ gần tắt, rào chắn chưa mở hết và tiếng chuông báo hiệu ngừng.`, `Khi đèn tín hiệu màu đỏ đã tắt, rào chắn mở hết và tiếng chuông báo hiệu ngừng.`, `Khi đèn tín hiệu màu đỏ chưa tắt, rào chắn mở hết và tiếng chuông báo hiệu ngừng.`], correct: 2 },
+  { id: 37, prompt: `Chế độ bảo mật yêu cầu ngoài mật khẩu cần thêm một thông tin khác (như mã OTP, vân tay...) để đăng nhập tài khoản được gọi là gì?`, options: [`Mã hoá đầu cuối.`, `Xác thực 1 lớp.`, `Đăng xuất từ xa.`, `Chế độ xác thực 2 yếu tố.`], correct: 3 },
+  { id: 38, prompt: `Trong các mật khẩu dưới đây, mật khẩu nào đáp ứng tốt nhất tiêu chuẩn của một mật khẩu mạnh theo hướng dẫn trong Hình 6.3 SGK?`, options: [`NguyenVanAn@@!!`, `Hao@_2026!jc`, `huynhthuckhang@2026`, `1234Hn56789012`], correct: 1 },
+  { id: 39, prompt: `Trạng thái xã hội có trật tự, kỉ cương trong đó mọi người được sống yên ổn trên cơ sở các quy phạm pháp luật và chuẩn mực đạo đức, pháp lí xác định được gọi là gì?`, options: [`Kỉ cương xã hội.`, `Trật tự, an toàn xã hội.`, `An ninh chính trị nội bộ.`, `An ninh quốc gia.`], correct: 1 },
+  { id: 40, prompt: `Lực lượng nào giữ vai trò nòng cốt trong bảo vệ an ninh quốc gia, bảo đảm trật tự, an toàn xã hội; bảo vệ Đảng, Nhà nước, chế độ và Nhân dân; đấu tranh phòng, chống tội phạm?`, options: [`Dân quân tự vệ.`, `Quân đội nhân dân.`, `Bộ đội biên phòng.`, `Công an nhân dân.`], correct: 3 }
+];
+
+const STORAGE_KEY = 'gdqpan10_ma106_state';
+let appState = { answers: {}, bookmarks: [], filter: 'all', currentQuestionId: 1, shuffledOrder: null };
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && typeof parsed === 'object') appState = Object.assign(appState, parsed);
+    }
+  } catch (e) {}
+}
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appState)); } catch (e) {}
+}
+function getQuestionById(id) { return QUESTIONS.find(q => q.id === id) || null; }
+function getFilteredQuestions() {
+  let list = QUESTIONS.slice();
+  if (Array.isArray(appState.shuffledOrder) && appState.shuffledOrder.length === QUESTIONS.length) {
+    const map = {};
+    appState.shuffledOrder.forEach((qid, idx) => { map[qid] = idx; });
+    list.sort((a, b) => (map[a.id] ?? 0) - (map[b.id] ?? 0));
+  }
+  if (appState.filter === 'wrong') return list.filter(q => typeof appState.answers[q.id] === 'number' && appState.answers[q.id] !== q.correct);
+  if (appState.filter === 'bookmarked') return list.filter(q => appState.bookmarks.includes(q.id));
+  return list;
+}
+function ensureValidCurrentId(filtered) {
+  if (filtered.length > 0 && !filtered.some(q => q.id === appState.currentQuestionId)) appState.currentQuestionId = filtered[0].id;
+}
+function setNotice(t) { const el = document.getElementById('control-notice'); if (el) el.textContent = t; }
+function escapeHtml(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+function setFilter(f) { appState.filter = f; setNotice(''); ensureValidCurrentId(getFilteredQuestions()); renderAll(); saveState(); }
+function selectOption(qid, idx) {
+  if (typeof appState.answers[qid] === 'number') return;
+  appState.answers[qid] = idx;
+  setNotice('');
+  renderAll();
+  saveState();
+}
+function retrySingleQuestion(qid) { delete appState.answers[qid]; setNotice(''); renderAll(); saveState(); }
+function toggleBookmark(qid) {
+  const i = appState.bookmarks.indexOf(qid);
+  if (i === -1) appState.bookmarks.push(qid); else appState.bookmarks.splice(i, 1);
+  renderAll(); saveState();
+}
+function goToQuestionId(qid) { appState.currentQuestionId = qid; setNotice(''); renderAll(); saveState(); }
+function stepSlide(delta) {
+  const filtered = getFilteredQuestions();
+  if (!filtered.length) return;
+  const idx = filtered.findIndex(q => q.id === appState.currentQuestionId);
+  appState.currentQuestionId = filtered[Math.max(0, Math.min(filtered.length - 1, idx + delta))].id;
+  setNotice(''); renderAll(); saveState();
+}
+function jumpToQuestionNumber() {
+  const val = parseInt(document.getElementById('jump-input').value, 10);
+  if (isNaN(val) || val < 1 || val > 40) { setNotice('Vui lòng nhập số câu từ 1 đến 40.'); return; }
+  if (!getFilteredQuestions().some(q => q.id === val)) appState.filter = 'all';
+  appState.currentQuestionId = val; setNotice(''); renderAll(); saveState();
+}
+function toggleShuffle() {
+  if (Array.isArray(appState.shuffledOrder)) appState.shuffledOrder = null;
+  else {
+    const ids = QUESTIONS.map(q => q.id);
+    for (let i = ids.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [ids[i], ids[j]] = [ids[j], ids[i]]; }
+    appState.shuffledOrder = ids;
+  }
+  const filtered = getFilteredQuestions();
+  if (filtered.length) appState.currentQuestionId = filtered[0].id;
+  renderAll(); saveState();
+}
+function handleResetClick(btn) {
+  if (btn.dataset.armed !== 'true') {
+    btn.dataset.armed = 'true';
+    btn.classList.add('button--danger-armed');
+    btn.textContent = 'Nhấn lại để xoá';
+    setNotice('Nhấn thêm một lần nữa để đặt lại toàn bộ 40 câu.');
+    return;
+  }
+  btn.dataset.armed = 'false';
+  btn.classList.remove('button--danger-armed');
+  btn.textContent = 'Làm lại';
+  appState = { answers: {}, bookmarks: [], filter: 'all', currentQuestionId: 1, shuffledOrder: null };
+  setNotice(''); renderAll(); saveState();
+}
+
+function renderAll() {
+  let done = 0, correct = 0, wrong = 0;
+  QUESTIONS.forEach(q => {
+    const a = appState.answers[q.id];
+    if (typeof a === 'number') { done++; if (a === q.correct) correct++; else wrong++; }
+  });
+  document.getElementById('kpi-answered').textContent = `${done} / 40`;
+  document.getElementById('kpi-answered-desc').textContent = done ? `Đã hoàn thành ${Math.round(done/40*100)}%` : 'Chưa hoàn thành câu nào';
+  document.getElementById('kpi-correct').textContent = `${correct} / ${done}`;
+  document.getElementById('kpi-accuracy-desc').textContent = `Tỉ lệ đúng: ${done ? Math.round(correct/done*100) : 0}%`;
+  document.getElementById('progress-fill').style.width = `${Math.round(done/40*100)}%`;
+
+  const fMeta = { all: ['Tất cả', '40 câu Mã đề 106'], wrong: ['Câu sai', `${wrong} câu cần xem lại`], bookmarked: ['Đánh dấu', `${appState.bookmarks.length} câu đã lưu`] }[appState.filter];
+  document.getElementById('kpi-filter-label').textContent = fMeta[0];
+  document.getElementById('kpi-filter-desc').textContent = fMeta[1];
+
+  document.getElementById('filter-wrong').textContent = `Câu làm sai (${wrong})`;
+  document.getElementById('filter-bookmarked').textContent = `Đánh dấu (${appState.bookmarks.length})`;
+  ['all', 'wrong', 'bookmarked'].forEach(f => document.getElementById(`filter-${f}`).setAttribute('aria-pressed', appState.filter === f ? 'true' : 'false'));
+  const sb = document.getElementById('btn-shuffle');
+  sb.setAttribute('aria-pressed', Array.isArray(appState.shuffledOrder) ? 'true' : 'false');
+  sb.textContent = Array.isArray(appState.shuffledOrder) ? 'Đang trộn câu' : 'Trộn câu hỏi';
+
+  const stage = document.getElementById('slide-stage');
+  const filtered = getFilteredQuestions();
+  if (!filtered.length) {
+    stage.innerHTML = `<div class="empty-state"><h2>Chưa có câu hỏi nào trong mục này</h2><button type="button" class="button" onclick="setFilter('all')">Quay lại tất cả 40 câu</button></div>`;
+  } else {
+    ensureValidCurrentId(filtered);
+    const idx = filtered.findIndex(q => q.id === appState.currentQuestionId);
+    const q = filtered[idx];
+    const chosen = appState.answers[q.id];
+    const isAnswered = typeof chosen === 'number';
+    const isCorrect = isAnswered && chosen === q.correct;
+    const isBm = appState.bookmarks.includes(q.id);
+    document.getElementById('jump-input').value = q.id;
+
+    let optsHtml = q.options.map((text, i) => {
+      let cls = 'option-btn', badge = '';
+      if (isAnswered) {
+        if (i === q.correct) { cls += ' option-btn--correct'; badge = '<span class="option-badge">✓ Đáp án đúng</span>'; }
+        else if (i === chosen) { cls += ' option-btn--wrong'; badge = '<span class="option-badge">✕ Bạn chọn</span>'; }
+        else cls += ' option-btn--muted';
+      }
+      return `<li><button type="button" class="${cls}" ${isAnswered ? 'disabled' : ''} onclick="selectOption(${q.id}, ${i})"><span class="option-letter">${LETTERS[i]}</span><span>${escapeHtml(text)}</span>${badge}</button></li>`;
+    }).join('');
+
+    let fbHtml = isAnswered ? `
+      <div class="feedback-callout ${isCorrect ? 'feedback-callout--correct' : 'feedback-callout--wrong'}" role="status">
+        <p class="feedback-title">${isCorrect ? 'Chính xác!' : 'Chưa chính xác.'} Đáp án đúng là ${LETTERS[q.correct]}.</p>
+        <p class="feedback-answer-line">${escapeHtml(q.options[q.correct])}</p>
+        <div><button type="button" class="button button--secondary" onclick="retrySingleQuestion(${q.id})">Làm lại câu này</button></div>
+      </div>` : '';
+
+    stage.innerHTML = `
+      <article class="slide-card">
+        <div class="slide-header">
+          <div class="slide-identity">
+            <span class="step-badge">Câu ${q.id < 10 ? '0' + q.id : q.id}</span>
+            <span class="status-tag">Mã đề 106</span>
+          </div>
+          <div class="slide-header-right">
+            <span class="slide-counter">Slide ${idx + 1} / ${filtered.length}</span>
+            <button type="button" class="bookmark-btn" aria-pressed="${isBm}" onclick="toggleBookmark(${q.id})">${isBm ? 'Đã đánh dấu' : 'Đánh dấu'}</button>
+          </div>
+        </div>
+        <h2 class="question-prompt">${escapeHtml(q.prompt)}</h2>
+        <ul class="options-list">${optsHtml}</ul>
+        ${fbHtml}
+        <div class="slide-footer">
+          <span class="keyboard-hint">Phím tắt: ← / → chuyển câu · A–D hoặc 1–4 chọn đáp án</span>
+          <div class="slide-nav-buttons">
+            <button type="button" class="button button--secondary" ${idx === 0 ? 'disabled' : ''} onclick="stepSlide(-1)">← Câu trước</button>
+            <button type="button" class="button" ${idx >= filtered.length - 1 ? 'disabled' : ''} onclick="stepSlide(1)">Câu tiếp →</button>
+          </div>
+        </div>
+      </article>`;
+  }
+
+  document.getElementById('slide-map-grid').innerHTML = filtered.map(q => {
+    const a = appState.answers[q.id];
+    let cls = 'map-tile';
+    if (q.id === appState.currentQuestionId) cls += ' map-tile--current';
+    else if (typeof a === 'number') cls += a === q.correct ? ' map-tile--correct' : ' map-tile--wrong';
+    if (appState.bookmarks.includes(q.id)) cls += ' map-tile--bookmarked';
+    return `<button type="button" class="${cls}" onclick="goToQuestionId(${q.id})">${q.id}</button>`;
+  }).join('');
+}
+
+document.addEventListener('keydown', e => {
+  if (['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
+  if (e.key === 'ArrowLeft') { e.preventDefault(); stepSlide(-1); return; }
+  if (e.key === 'ArrowRight') { e.preventDefault(); stepSlide(1); return; }
+  const km = { '1': 0, '2': 1, '3': 2, '4': 3, a: 0, b: 1, c: 2, d: 3 }[e.key.toLowerCase()];
+  if (km !== undefined) {
+    const filtered = getFilteredQuestions();
+    if (filtered.length) { ensureValidCurrentId(filtered); selectOption(appState.currentQuestionId, km); }
+  }
+});
+
+loadState();
+renderAll();
+</script>
+</body>
+</html>
